@@ -22,27 +22,43 @@
   <hr class="divider">
 
   <div class="proj-grid">
-    @for (proj of projects; track proj) {
-    <div class="pc">
-      <div class="pc-thumb th-ec">
-        <img [src]="proj.imgUrl" [alt]="proj.title" class="pc-thumb th-ec">
-        <div class="pc-badge">{{proj.category}}</div>
+    @for (proj of visibleProjects(); track proj.id) {
+    <article class="pc">
+      <div class="pc-thumb">
+        <img [src]="proj.imgUrl" [alt]="proj.title" loading="lazy" decoding="async">
+        <span class="pc-badge">{{ proj.category }}</span>
       </div>
       <div class="pc-body">
-        <div class="pc-title">{{proj.title}}</div>
-        <div class="pc-desc">{{proj.descript}}</div>
+        <h2 class="pc-title">{{ proj.title }}</h2>
+        <p class="pc-desc">{{ proj.descript }}</p>
         <div class="pc-tags">
           @for (item of proj.tecName; track item) {
-          <span class="pt">{{item}}</span>
+          <span class="pt">{{ item }}</span>
           }
         </div>
-        <div class="pc-foot"><a class="pc-link" [href]="proj.linkRepository" target="_blank">Ver Detalhes ↗</a>
-          <div class="pc-code">
-            <lucide-icon name="chevronsLeftRight" size="20" color="#4a9eff"></lucide-icon>
-          </div>
+        <div class="pc-foot">
+          @if (proj.demoUrl) {
+          <a class="pc-link pc-link--demo" [href]="proj.demoUrl" target="_blank" rel="noopener noreferrer">
+            <lucide-icon name="globe" size="15"></lucide-icon>
+            Live Demo
+          </a>
+          }
+          <a class="pc-link pc-link--repo" [href]="proj.repoUrl" target="_blank" rel="noopener noreferrer">
+            <lucide-icon name="github" size="15"></lucide-icon>
+            Repositório
+          </a>
         </div>
       </div>
-    </div>
+    </article>
     }
   </div>
+
+  @if (projects().length > 3) {
+  <div class="proj-more">
+    <button type="button" class="btn-more" (click)="toggleShowAll()">
+      {{ showAllProjects() ? 'Mostrar menos' : 'Ver todos (' + projects().length + ')' }}
+      <lucide-icon [name]="showAllProjects() ? 'chevronsLeftRight' : 'arrow-right'" size="16"></lucide-icon>
+    </button>
+  </div>
+  }
 </div>

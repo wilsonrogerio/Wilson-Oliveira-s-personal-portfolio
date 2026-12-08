@@ -2,7 +2,27 @@
   <div class="sidebar">
     <app-sidebar></app-sidebar>
   </div>
-  <main class="main" [@routeAnimations]="prepareRoute(outlet)">
-    <router-outlet #outlet="outlet"></router-outlet>
+  <main class="main">
+    <section id="inicio" class="min-h-screen scroll-mt-16">
+      <app-home></app-home>
+    </section>
+    <section id="projetos" class="min-h-screen scroll-mt-16">
+      <app-projects></app-projects>
+    </section>
+    <section id="sobre" class="min-h-screen scroll-mt-16">
+      <app-sobre></app-sobre>
+    </section>
+    <section id="contato" class="min-h-screen scroll-mt-16">
+      <app-contact></app-contact>
+    </section>
   </main>
+
+  <button
+    type="button"
+    class="scroll-top-btn"
+    [class.visible]="showScrollTop()"
+    (click)="scrollToTop()"
+    aria-label="Voltar ao topo">
+    <lucide-icon name="arrow-up" size="20"></lucide-icon>
+  </button>
 </div>

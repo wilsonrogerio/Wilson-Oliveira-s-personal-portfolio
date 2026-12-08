@@ -10,6 +10,19 @@
 }
 
 html,
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.scroll-mt-16 {
+  scroll-margin-top: 4rem;
+}
+
+html,
 body {
   height: 100%;
   font-family: 'Inter', sans-serif;
@@ -30,4 +43,42 @@ button {
   font-family: inherit;
   border: none;
   outline: none;
+}
+
+@keyframes infinite-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-infinite-scroll {
+  display: flex;
+  width: max-content;
+  animation: infinite-scroll 38s linear infinite;
+  will-change: transform;
+
+  &:hover,
+  &:active {
+    animation-play-state: paused;
+  }
+}
+
+.mask-edges {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
 }

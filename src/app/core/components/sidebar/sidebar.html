@@ -1,4 +1,23 @@
-<aside class="sidebar">
+<aside class="sidebar" [class.drawer-open]="isMobileMenuOpen()">
+  <div class="sb-mobile-bar">
+    <button type="button" class="sb-mobile-brand" (click)="onNavClick('inicio')">
+      <img src="/20250520_180658.jpg" alt="Wilson Oliveira" class="sb-mobile-avatar">
+      <div class="sb-mobile-meta">
+        <span class="sb-mobile-name">Wilson Oliveira</span>
+        <span class="sb-mobile-role">Navegando: {{ activeSectionLabel() }}</span>
+      </div>
+    </button>
+
+    <button
+      type="button"
+      class="sb-menu-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+      aria-label="Alternar menu de navegação">
+      <lucide-icon [name]="isMobileMenuOpen() ? 'x' : 'menu'" size="22"></lucide-icon>
+    </button>
+  </div>
+
   <div class="sb-profile">
     <div class="sb-avatar" id="sb-av">
       <img src="/20250520_180658.jpg" alt="wilson-imagem" class="sb-avatar">
@@ -7,25 +26,43 @@
       <div class="sb-name" id="sb-name">Wilson Oliveira</div>
       <div class="sb-role" id="sb-role">Desenvolvedor Full Stack</div>
     </div>
-  </div>
-  <nav class="sb-nav">
-    <a class="ni" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact : true}">
-      <lucide-icon name="house"></lucide-icon>Início
-    </a>
-    <a class="ni" routerLink="/projetos" routerLinkActive="active">
-      <lucide-icon name="tv-minimal"></lucide-icon>Projetos
-    </a>
-    <a class="ni" routerLink="/sobre" routerLinkActive="active">
-      <lucide-icon name="user"></lucide-icon>Sobre
-    </a>
-    <a class="ni" routerLink="/contato" routerLinkActive="active">
-      <lucide-icon name="mail"></lucide-icon>Contato
-    </a>
-  </nav>
-  <a href="/pdf/Wilson-Rogerio-Full-Stack.pdf" download="Wilson-Rogerio-Full-Stack.pdf">
-    <div class="sb-bottom" id="sb-bottom"><button class="cv-btn">
-        <lucide-icon name="arrow-down-to-line"></lucide-icon>
-        Baixar CV</button>
+    <div class="sb-context" aria-live="polite">
+      <span class="sb-context__dot" aria-hidden="true"></span>
+      Navegando: <strong>{{ activeSectionLabel() }}</strong>
     </div>
-  </a>
+  </div>
+
+  <div class="sb-drawer" [class.open]="isMobileMenuOpen()">
+    <nav class="sb-nav" aria-label="Navegação principal">
+      @for (item of navItems; track item.id) {
+      <button
+        type="button"
+        class="ni"
+        [class.active]="activeSection() === item.id"
+        (click)="onNavClick(item.id)">
+        <lucide-icon [name]="item.icon" class="ni-icon"></lucide-icon>
+        <span class="ni-label">{{ item.label }}</span>
+        @if (activeSection() === item.id) {
+        <span class="ni-indicator" aria-hidden="true"></span>
+        }
+      </button>
+      }
+    </nav>
+
+    <div class="sb-bottom" id="sb-bottom">
+      <a
+        href="/pdf/Wilson-Rogerio-Full-Stack.pdf"
+        download="Wilson-Rogerio-Full-Stack.pdf"
+        (click)="closeMenu()">
+        <span class="cv-btn">
+          <lucide-icon name="arrow-down-to-line"></lucide-icon>
+          Baixar CV
+        </span>
+      </a>
+    </div>
+  </div>
 </aside>
+
+@if (isMobileMenuOpen()) {
+<div class="sb-backdrop" (click)="closeMenu()" aria-hidden="true"></div>
+}

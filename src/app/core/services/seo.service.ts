@@ -26,13 +26,16 @@ export class SeoService {
       // Atualiza o Título
       this.titleService.setTitle(title);
 
+      const ogImage = 'https://portifolio-wilson-fullstack.vercel.app/portifolio.png';
+
       // Atualiza Meta Tags (updateTag evita duplicatas no SSR)
       this.metaService.updateTag({ name: 'description', content: description });
       this.metaService.updateTag({ property: 'og:title', content: title });
       this.metaService.updateTag({ property: 'og:description', content: description });
-
-      // Se tiver uma imagem padrão de compartilhamento:
-      this.metaService.updateTag({ property: 'og:image', content: 'assets/og-image.png' });
+      this.metaService.updateTag({ property: 'og:image', content: ogImage });
+      this.metaService.updateTag({ name: 'twitter:title', content: title });
+      this.metaService.updateTag({ name: 'twitter:description', content: description });
+      this.metaService.updateTag({ name: 'twitter:image', content: ogImage });
     });
   }
 }

@@ -1,70 +1,130 @@
 <div id="pg-inicio" class="page active">
-  <section class="hero">
-    <div>
-      <h1 class="hero-title">Transformando<br>ideias em<br><span class="bl">experiências<br>digitais</span> de
-        alto<br>impacto.</h1>
-      <p class="hero-sub">Olá, eu sou um desenvolvedor apaixonado por construir aplicações web modernas, escaláveis e
-        focadas no usuário. Especialista em ecossistemas JavaScript e arquiteturas de nuvem.</p>
-      <div class="hero-btns">
-        <a class="btn-p a-none" href="https://github.com/wilsonrogerio" target="_blank">Ver meus projetos</a>
-        <a class="btn-o a-none" href="https://www.linkedin.com/in/wilson-fullstack/" target="_blank">Entrar em
-          contato</a>
-      </div>
-    </div>
-    <div class="hero-img">
-      <lucide-icon name="tv-minimal" size="200"></lucide-icon>
-    </div>
-  </section>
+  <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
 
-  <hr class="divider">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge__dot" aria-hidden="true"></span>
+          Disponível para novos projetos &amp; oportunidades
+        </div>
 
-  <div class="sec-title">Tecnologias &amp; Skills</div>
-  <div class="s-pills">
-    <div class="pill">
-      <lucide-icon name="database" size="17" color="#4a9eff"></lucide-icon>
-      PostgreSQL
-    </div>
-    <div class="pill">
-      <lucide-icon name="tv-minimal" size="17" color="#6bbb6e"></lucide-icon>
-      Node.js
-    </div>
-    <div class="pill">
-      <lucide-icon name="chevronsLeftRight" size="17" color="#4a9eff"></lucide-icon>
-      Angular / Next.js
-    </div>
-    <div class="pill">
-      <lucide-icon name="gitBranch" size="17" color="#f97316"></lucide-icon>
-      Git / Git Hub
-    </div>
-    <div class="pill">
-      <lucide-icon name="dribbble" size="17" color="#38bdf8"></lucide-icon>
-      Tailwind CSS
-    </div>
-    <div class="pill">
-      <lucide-icon name="layers" size="17" color="#3b82f6"></lucide-icon>
-      TypeScript
-    </div>
-    <div class="pill">
-      <lucide-icon name="container" size="17" color="#2496ed"></lucide-icon>
-      Docker
-    </div>
-  </div>
+        <h1 class="hero-title">
+          Transformando ideias em
+          <span class="hero-title__highlight">experiências digitais</span>
+          de alto impacto.
+        </h1>
 
-  <div class="feat-grid">
-    <div class="feat-card">
-      <div class="feat-icon ic-bl">
-        <lucide-icon name="zap" size="20" color="white"></lucide-icon>
+        <p class="hero-sub">
+          Desenvolvedor Full Stack focado em construir aplicações web modernas, escaláveis e de alta performance,
+          unindo arquiteturas robustas no backend a interfaces fluidas no frontend.
+        </p>
+
+        <div class="hero-btns">
+          <button type="button" class="btn-p" (click)="scrollTo('projetos')">
+            Ver Projetos
+            <lucide-icon name="arrow-right" size="17"></lucide-icon>
+          </button>
+          <button type="button" class="btn-o" (click)="scrollTo('contato')">
+            Entrar em Contato
+          </button>
+        </div>
       </div>
-      <div class="feat-title">Performance &amp; SEO</div>
-      <div class="feat-desc">Otimização máxima para carregamento rápido e visibilidade nos motores de busca.</div>
+
+      <div class="hero-img">
+        <div class="hero-visual">
+          <lucide-icon name="tv-minimal" size="160" color="#818cf8"></lucide-icon>
+        </div>
+      </div>
     </div>
-    <div class="feat-card">
-      <div class="feat-icon ic-dk">
-        <lucide-icon name="tv-minimal" size="20"></lucide-icon>
-      </div>
-      <div class="feat-title">Design Responsivo</div>
-      <div class="feat-desc">Interfaces que se adaptam perfeitamente a qualquer tamanho de tela, do mobile ao desktop.
+
+    <hr class="divider">
+
+    <div class="tech-section" aria-label="Tecnologias e Stacks">
+      <div class="sec-title">Tecnologias &amp; Stack Principal</div>
+      <div class="tech-grid">
+        @for (tech of techStacks(); track tech.name) {
+        <div class="tech-card" [style.--tech-color]="tech.color">
+          <div class="tech-card__icon">
+            <lucide-icon [name]="tech.icon" size="20" [color]="tech.color"></lucide-icon>
+          </div>
+          <div class="tech-card__info">
+            <span class="tech-card__name">{{ tech.name }}</span>
+            <span class="tech-card__role">{{ tech.role }}</span>
+          </div>
+        </div>
+        }
       </div>
     </div>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon ic-bl">
+          <lucide-icon name="zap" size="20" color="white"></lucide-icon>
+        </div>
+        <div class="feat-title">Performance &amp; SEO</div>
+        <div class="feat-desc">Otimização máxima para carregamento rápido e visibilidade nos motores de busca.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon ic-dk">
+          <lucide-icon name="tv-minimal" size="20"></lucide-icon>
+        </div>
+        <div class="feat-title">Design Responsivo</div>
+        <div class="feat-desc">Interfaces que se adaptam perfeitamente a qualquer tamanho de tela, do mobile ao desktop.
+        </div>
+      </div>
+    </div>
+  <hr class="divider section-divider">
+
+  <div class="showcase-section" aria-label="Vitrine de Projetos">
+    <div class="showcase-header">
+      <div>
+        <div class="sec-title showcase-title">Projetos em Destaque</div>
+        <p class="showcase-sub">Explore algumas das aplicações que construí recentemente.</p>
+      </div>
+      <button type="button" class="showcase-all" (click)="scrollTo('projetos')">
+        Ver todos
+        <lucide-icon name="chevronsLeftRight" size="16"></lucide-icon>
+      </button>
+    </div>
+
+    <div class="marquee-viewport mask-edges">
+      <div class="marquee-track animate-infinite-scroll">
+        @for (proj of marqueeProjects(); track proj.trackKey) {
+        <article class="project-card">
+          <div class="project-card__media">
+            <img [src]="proj.imgUrl" [alt]="proj.title" loading="lazy" decoding="async">
+            <span class="project-card__category">{{ proj.category }}</span>
+          </div>
+
+          <div class="project-card__body">
+            <h3 class="project-card__title">{{ proj.title }}</h3>
+            <p class="project-card__desc">{{ proj.descript }}</p>
+
+            <div class="project-card__tags">
+              @for (tech of proj.tecName; track tech) {
+              <span class="project-card__pill">{{ tech }}</span>
+              }
+            </div>
+
+            <div class="project-card__actions">
+              @if (proj.demoUrl) {
+              <a class="project-card__link project-card__link--demo" [href]="proj.demoUrl" target="_blank"
+                rel="noopener noreferrer">
+                <lucide-icon name="globe" size="15"></lucide-icon>
+                Live Demo
+              </a>
+              }
+              <a class="project-card__link project-card__link--repo" [href]="proj.repoUrl" target="_blank"
+                rel="noopener noreferrer">
+                <lucide-icon name="github" size="15"></lucide-icon>
+                Repositório
+              </a>
+            </div>
+          </div>
+        </article>
+        }
+      </div>
+    </div>
+
   </div>
 </div>

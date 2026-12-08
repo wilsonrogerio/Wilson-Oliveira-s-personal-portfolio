@@ -6,8 +6,7 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import {
   LucideAngularModule, House, User, Mail, TvMinimal, ArrowDownToLine, Database, ChevronsLeftRight,
   GitBranch, Dribbble, Layers, Container, Zap, MapPin, Globe, Bug, GraduationCap, Clock, BadgeCheck,
-  Linkedin, Github
-
+  Linkedin, Github, Server, Cpu, Code2, ArrowRight, Menu, X, ArrowUp
 } from 'lucide-angular';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
@@ -21,7 +20,7 @@ export const appConfig: ApplicationConfig = {
       LucideAngularModule.pick({
         House, User, Mail, TvMinimal, ArrowDownToLine, Database, ChevronsLeftRight,
         GitBranch, Dribbble, Layers, Container, Zap, MapPin, Globe, Bug, GraduationCap,
-        Clock, BadgeCheck, Linkedin, Github
+        Clock, BadgeCheck, Linkedin, Github, Server, Cpu, Code2, ArrowRight, Menu, X, ArrowUp
       })
     )
   ]
